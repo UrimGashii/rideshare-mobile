@@ -58,10 +58,17 @@ export async function krijoKerkese(id: string) {
 }
 
 export async function pranoKerkese(requestId: string) {
+  // URL-ja vjen nga klienti: validoje para sesionit dhe para cdo SQL write.
+  if (!/^\d+$/.test(requestId) || requestId === "0") {
+    return { error: "id_e pavlefshme" } as const;
+  }
+
   const profili = await profiliIm();
-  if (!profili || profili.roli !== "shofer") return { error: "ndaluar" } as const;
+  if (!profili) return { error: "hyrja_nevojshme" } as const;
+  if (profili.roli !== "shofer") return { error: "ndaluar" } as const;
   const sql = getSql();
   const rows = await sql`
+    -- Locks request and trip so concurrent accepts cannot consume the last seat twice.
     WITH candidate AS (
       SELECT k.id, k.udhetim_id
       FROM kerkesat k JOIN udhetimet u ON u.id = k.udhetim_id
