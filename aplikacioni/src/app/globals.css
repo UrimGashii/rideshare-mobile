@@ -39,6 +39,7 @@ h1 {
   border: 1px solid #8090aa;
   border-radius: 12px;
   padding: 18px;
+  min-height: 178px;
   transition: border-color 0.2s;
 }
 
@@ -49,6 +50,7 @@ h1 {
 .trip-card h2 {
   margin: 0 0 12px 0;
   font-size: 1.25rem;
+  min-height: 30px;
 }
 
 .trip-card p {
@@ -56,6 +58,7 @@ h1 {
   font-size: 0.95rem;
   color: #b4c1d6;
 }
+.favorite-message { min-height: 1.4em; }
 .favorite-button { min-height: 42px; padding: 8px 14px; border: 1px solid #8090aa; border-radius: 8px; background: #19243a; color: #edf2fc; cursor: pointer; font: inherit; }
 .favorite-button:hover:not(:disabled) { border-color: #ffd166; }
 .favorite-button.saved { color: #ffd166; border-color: #ffd166; cursor: default; }
